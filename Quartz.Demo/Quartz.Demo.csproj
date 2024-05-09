@@ -10,7 +10,7 @@
   <ItemGroup>
     <PackageReference Include="CrystalQuartz.AspNetCore" Version="6.11.0.3-beta" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.10.9" />
-    <PackageReference Include="Npgsql" Version="4.1.5" />
+    <PackageReference Include="Npgsql" Version="8.0.3" />
     <PackageReference Include="Quartz" Version="3.2.0" />
     <PackageReference Include="Quartz.AspNetCore" Version="3.2.0" />
     <PackageReference Include="Quartz.Plugins.TimeZoneConverter" Version="3.2.0" />
