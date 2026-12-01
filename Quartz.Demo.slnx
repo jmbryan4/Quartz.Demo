@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Quartz.Demo.App/Quartz.Demo.App.csproj" />
+    <Project Path="src/Quartz.Demo.Jobs/Quartz.Demo.Jobs.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Quartz.Demo.Tests/Quartz.Demo.Tests.csproj" />
+  </Folder>
+</Solution>

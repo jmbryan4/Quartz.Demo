@@ -1,45 +1,27 @@
-version: "3.7"
-
 services:
-  quartz.demo:
-    image: ${DOCKER_REGISTRY-}quartzdemo
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: quartz_demo
+      POSTGRES_USER: quartz
+      POSTGRES_PASSWORD: quartz-demo-only
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quartz -d quartz_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
     build:
       context: .
-      dockerfile: Quartz.Demo/Dockerfile
-    depends_on:
-      - quartz-db
-    networks:
-      - backend
-
-  quartz-db:
-    container_name: quartz-postgres
-    image: postgres
-    restart: unless-stopped
+      dockerfile: src/Quartz.Demo.App/Dockerfile
     environment:
-      # change this for a "real" app
-      POSTGRES_PASSWORD: example123!
-      POSTGRES_DB: quartz
-    volumes:
-      - ./postgres-schema:/docker-entrypoint-initdb.d
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Scheduler: Host=postgres;Port=5432;Database=quartz_demo;Username=quartz;Password=quartz-demo-only
     ports:
-      - 54320:5432
-    networks:
-      - backend
-
-  pgadmin:
-    container_name: pgadmin4
-    image: dpage/pgadmin4:latest
+      - "5080:8080"
     depends_on:
-      - quartz-db
-    restart: unless-stopped
-    environment:
-      PGADMIN_DEFAULT_EMAIL: login@email.com
-      PGADMIN_DEFAULT_PASSWORD: letMeIn!
-    ports:
-      - 8082:80
-    networks:
-      - backend
-
-networks:
-  backend:
-    driver: bridge
+      postgres:
+        condition: service_healthy
