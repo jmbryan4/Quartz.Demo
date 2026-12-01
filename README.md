@@ -1,8 +1,8 @@
 # Quartz.Demo
 
-A .NET 10 rewrite of the 2020 Quartz scheduler demo. It uses Quartz.NET 4.9.0, a PostgreSQL persistent store, the official dashboard, Dapper for job side effects, and OpenTelemetry.
+A .NET 11 rewrite of the 2020 Quartz scheduler demo. It uses Quartz.NET 4.9.0, a PostgreSQL persistent store, the official dashboard, Dapper for job side effects, and OpenTelemetry.
 
-The scheduler packages are Quartz 4.9.0. `Quartz.Dashboard` is pinned to 4.8.1 because `Quartz.HttpClient` 4.9.0 was not on NuGet when this rewrite was done (the 4.9.0 dashboard package depends on it).
+The scheduler packages are Quartz 4.9.0, including `Quartz.Dashboard`. Quartz core ships a `net11.0` build; the AspNetCore, Dashboard, HttpClient, and SystemTextJson packages still ship `net10.0` only and restore through framework compatibility.
 
 The 2020 `netcoreapp3.1` snapshot is on the `legacy/netcoreapp3.1` branch.
 
